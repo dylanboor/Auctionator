@@ -48,9 +48,11 @@
           <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.NumStacks" x="10" y="-4"/>
         </Anchors>
         <Scripts>
-          <OnClick>
-            self:GetParent():MaxNumStacksClicked()
-          </OnClick>
+          <OnMouseUp>
+            if button == "LeftButton" or button == "RightButton" then
+              self:GetParent():MaxNumStacksClicked(button)
+            end
+          </OnMouseUp>
         </Scripts>
       </Button>
     </Frames>
@@ -83,9 +85,11 @@
           <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.StackSize" x="10" y="-4"/>
         </Anchors>
         <Scripts>
-          <OnClick>
-            self:GetParent():MaxStackSizeClicked()
-          </OnClick>
+          <OnMouseUp>
+            if button == "LeftButton" or button == "RightButton" then
+              self:GetParent():MaxStackSizeClicked(button)
+            end
+          </OnMouseUp>
         </Scripts>
       </Button>
     </Frames>

@@ -31,14 +31,18 @@ function AuctionatorStackOfInputMixin:SetMaxNumStacks(max)
   self.MaxNumStacks:SetText(AUCTIONATOR_L_MAX_COLON_X:format(max))
 end
 
-function AuctionatorStackOfInputMixin:MaxNumStacksClicked()
-  self.NumStacks:SetNumber(self.maxNumStacks)
+function AuctionatorStackOfInputMixin:MaxNumStacksClicked(button)
+	if IsShiftKeyDown() or button == "RightButton" then
+		self.NumStacks:SetNumber(1)
+	else
+		self.NumStacks:SetNumber(self.maxNumStacks)
+	end
 end
 
-function AuctionatorStackOfInputMixin:MaxStackSizeClicked()
-  if IsShiftKeyDown() then
-    self.StackSize:SetNumber(1)
-  else
-    self.StackSize:SetNumber(self.maxStackSize)
-  end
+function AuctionatorStackOfInputMixin:MaxStackSizeClicked(button)
+	if IsShiftKeyDown() or button == "RightButton" then
+		self.StackSize:SetNumber(1)
+	else
+		self.StackSize:SetNumber(self.maxStackSize)
+	end
 end
